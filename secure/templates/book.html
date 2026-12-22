@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><select name="doctor">{% for d in doctors %}<option value="{{ d.id }}">{{ d.username }} - {{ d.specialty }}</option>{% endfor %}</select> <input type="date" name="date" required> <input name="reason" placeholder="Reason" required> <button>Book</button></form>
+{% endblock %}

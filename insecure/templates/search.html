@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}
+<form><input name="q" placeholder="Specialty"> <button>Search</button></form><ul>{% for d in rows %}<li>{{ d[0] }} - {{ d[1] }}</li>{% endfor %}</ul>
+{% endblock %}

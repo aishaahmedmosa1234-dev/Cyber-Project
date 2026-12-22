@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}
+<p>Appointment {{ a.id }} | Patient #{{ a.patient_id }} | {{ a.date }} | {{ a.status }}</p><p>Reason: {{ a.reason }}</p>
+{% endblock %}

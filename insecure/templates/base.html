@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Hospital Portal</title>
+<style>body{font:16px sans-serif;max-width:720px;margin:30px auto;padding:0 12px}input,select,button{padding:7px;margin:4px 0}td,th{border:1px solid #ccc;padding:6px}table{border-collapse:collapse;width:100%}nav a{margin-right:14px}</style>
+<h2>City Hospital - Appointments</h2>
+{% if session.uid %}<nav><a href="/">My appointments</a><a href="/search">Find doctor</a>{% if session.role=='patient' %}<a href="/book">Book</a>{% else %}<a href="/admin">Manage</a>{% endif %}<a href="/logout">Logout ({{ session.user }})</a></nav>{% endif %}
+{% block c %}{% endblock %}
