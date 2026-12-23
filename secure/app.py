@@ -18,6 +18,19 @@ def check_csrf():                                        # FIX: CSRF
     if request.method == "POST" and request.form.get("csrf") != session.get("csrf"):
         abort(400)
 
+from werkzeug.serving import WSGIRequestHandler
+WSGIRequestHandler.version_string = lambda self: "Hospital"   # FIX: hide server version
+
+@app.after_request
+def security_headers(r):                                      # FIX: security headers
+    r.headers["Content-Security-Policy"] = ("default-src 'self'; style-src 'sha256-fmAC//BtSqWPm1WJFvM1KOgxkH4pVF1iDVIcdl6DKDo='; "
+        "frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
+    r.headers["X-Frame-Options"] = "DENY"
+    r.headers["X-Content-Type-Options"] = "nosniff"
+    r.headers["Strict-Transport-Security"] = "max-age=31536000"
+    r.headers["Cache-Control"] = "no-store"
+    return r
+
 def q(sql, args=()):
     con = sqlite3.connect("hospital.db"); con.row_factory = sqlite3.Row
     rows = con.execute(sql, args).fetchall(); con.commit(); con.close()
